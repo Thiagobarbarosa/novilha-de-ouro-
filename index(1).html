@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Churrascaria Novilha de Ouro</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:#f5f0eb;min-height:100vh;padding:1rem}
+.tabs{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:8px;border:1px solid #ccc;background:#fff;color:#666;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s}
+.tab.active{background:#8B1A1A;color:#fff;border-color:#8B1A1A}
+.card{background:#fff;border-radius:12px;border:1px solid #e0d8d0;padding:1.25rem;margin-bottom:.9rem}
+.card-title{font-size:13px;font-weight:700;color:#222;margin-bottom:.9rem}
+.sec{display:none}.sec.active{display:block}
+.ph{background:#1a0a0a;border-radius:12px;padding:1.2rem 1.5rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.logo{width:48px;height:48px;border-radius:50%;background:#8B1A1A;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:#F5C518;flex-shrink:0}
+.ptitle{font-family:'Bebas Neue',sans-serif;font-size:24px;color:#F5C518;letter-spacing:2px;line-height:1.1}
+.psub{font-size:11px;color:#b88;margin-top:2px}
+.clk{font-family:'Bebas Neue',sans-serif;font-size:34px;color:#fff;letter-spacing:3px}
+.st{display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:12px;font-family:'Nunito',sans-serif;font-weight:700;color:#666;transition:all .15s}
+.st.on{background:#EAF3DE;border-color:#639922;color:#27500A}
+.sd{width:8px;height:8px;border-radius:50%;background:#bbb;flex-shrink:0}
+.st.on .sd{background:#639922}
+.ca{background:#1a0a0a;border-radius:16px;padding:2.5rem 2rem;margin-bottom:1rem;text-align:center;border:3px solid #8B1A1A;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ca-lbl{font-size:13px;color:#F5C518;letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;font-weight:700}
+.ca-senha{font-family:'Bebas Neue',sans-serif;font-size:clamp(100px,20vw,180px);color:#fff;line-height:1;letter-spacing:10px;text-shadow:0 0 40px rgba(245,197,24,.25)}
+.ca-nome{font-size:clamp(22px,5vw,42px);color:#F5C518;font-weight:700;margin-top:10px;letter-spacing:1px}
+.ca-info{font-size:15px;color:#b88;margin-top:6px;font-weight:600}
+.ca-vazia{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,6vw,52px);color:#443;letter-spacing:5px}
+.ulbl{font-size:11px;color:#888;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.ug{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px}
+.uc{background:#1a0a0a;border-radius:8px;padding:10px 12px;border:1px solid #3a1a1a}
+.uc.nova{border-color:#8B1A1A;animation:puls .5s ease}
+@keyframes puls{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+.us{font-family:'Bebas Neue',sans-serif;font-size:24px;color:#F5C518;letter-spacing:2px}
+.un{font-size:11px;color:#ccc;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui{font-size:10px;color:#b88;margin-top:1px}
+.uh{font-size:10px;color:#555;margin-top:1px}
+.flbl{display:block;font-size:11px;color:#666;font-weight:700;margin-bottom:3px;letter-spacing:.4px}
+input[type=text],select,textarea{width:100%;padding:9px 11px;border-radius:7px;border:1px solid #ccc;background:#f9f6f3;color:#222;font-family:'Nunito',sans-serif;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#8B1A1A}
+textarea{resize:vertical;min-height:52px;font-size:12px}
+.bv{background:#8B1A1A;color:#fff;border:none;border-radius:7px;padding:9px 15px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}
+.bv:hover{background:#6a1010}
+.bs{background:#f0ebe5;color:#333;border:1px solid #ccc;border-radius:7px;padding:9px 14px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.bs:hover{background:#e0d8d0}
+.bm{background:none;border:1px solid #ccc;border-radius:6px;padding:4px 9px;cursor:pointer;font-size:11px;color:#666;font-family:'Nunito',sans-serif;font-weight:700;transition:all .15s;margin-left:3px}
+.bm:hover{background:#f0ebe5}
+.bm.d:hover{background:#FAECE7;color:#8B1A1A;border-color:#8B1A1A}
+.sep{height:1px;background:#e0d8d0;margin:.9rem 0}
+.empty{text-align:center;color:#aaa;font-size:13px;padding:1.5rem}
+.cnt-row{display:flex;gap:8px;margin-bottom:.9rem}
+.cnt-c{flex:1;background:#f9f6f3;border-radius:8px;padding:10px 14px;border:1px solid #e0d8d0}
+.cnt-n{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#8B1A1A}
+.cnt-l{font-size:11px;color:#888;font-weight:600}
+.fi{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 13px;background:#f9f6f3;border-radius:8px;border:1px solid #e0d8d0;margin-bottom:6px;gap:8px}
+.fb{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#8B1A1A;letter-spacing:1px;min-width:52px}
+.fn{font-size:13px;font-weight:700;color:#222}
+.fi2{font-size:11px;color:#888;margin-top:2px}
+.ftag{display:inline-block;padding:2px 7px;border-radius:4px;color:#fff;font-size:10px;font-weight:700;margin:2px 2px 0 0}
+.ftag.p{background:#185FA5}.ftag.g{background:#3a7a1a}.ftag.mm{background:#BA7517}
+.marm-bloco{background:#f9f6f3;border-radius:10px;border:2px solid #ddd;padding:1rem;margin-bottom:.7rem;position:relative}
+.marm-bloco.completa{border-color:#BA7517;background:#FFF8EC}
+.marm-num{font-family:'Bebas Neue',sans-serif;font-size:14px;color:#8B1A1A;letter-spacing:1px;margin-bottom:.6rem}
+.marm-ing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin-top:.5rem}
+.marm-cat{background:#fff;border-radius:7px;padding:8px 10px;border:1px solid #e0d8d0}
+.marm-cat-title{font-size:10px;font-weight:700;color:#8B1A1A;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;padding-bottom:3px;border-bottom:1px solid #e0d8d0}
+.marm-cat-title.t{color:#185FA5}
+.marm-ing{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:.5px solid #ece6e0}
+.marm-ing:last-child{border-bottom:none}
+.mchk{width:14px;height:14px;border-radius:3px;border:1.5px solid #ccc;background:#fff;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .1s}
+.mchk.on{background:#8B1A1A;border-color:#8B1A1A}
+.mchk.on-b{background:#185FA5;border-color:#185FA5}
+.mchk.on::after,.mchk.on-b::after{content:'';display:block;width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.ming{font-size:12px;color:#333;flex:1;line-height:1.2}
+.mtoggle-completa{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:7px;border:2px solid #ddd;background:#fff;margin-bottom:.6rem;cursor:pointer;user-select:none;transition:all .15s}
+.mtoggle-completa.on{border-color:#BA7517;background:#FFF8EC}
+.mtg-box{width:17px;height:17px;border-radius:4px;border:2px solid #ccc;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.mtoggle-completa.on .mtg-box{background:#BA7517;border-color:#BA7517}
+.mtoggle-completa.on .mtg-box::after{content:'';display:block;width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.mtg-lbl{font-size:12px;font-weight:700;color:#333}
+.mtoggle-completa.on .mtg-lbl{color:#633806}
+.brem-marm{position:absolute;top:8px;right:8px;background:none;border:1px solid #ccc;border-radius:5px;padding:2px 8px;cursor:pointer;font-size:11px;color:#888;font-family:'Nunito',sans-serif;font-weight:600}
+.brem-marm:hover{background:#FAECE7;color:#8B1A1A;border-color:#8B1A1A}
+.pp{background:#fff;border-radius:8px;border:1px solid #ddd;padding:16px;max-width:300px;font-family:monospace;margin:0 auto}
+.pp *{color:#111}
+.pc{text-align:center}.pl{border-top:1px dashed #bbb;margin:7px 0}
+.pr2{font-size:14px;font-weight:bold;letter-spacing:1px}
+.psb{font-size:10px;letter-spacing:2px;color:#666}
+.psg{font-size:38px;font-weight:bold;letter-spacing:4px;line-height:1}
+.pn{font-size:13px;font-weight:bold}.pmt{font-size:11px;color:#666;margin-bottom:2px}
+.pmb{font-size:12px;font-weight:bold;background:#111;color:#fff !important;padding:2px 8px;display:inline-block;border-radius:3px;margin:3px 0}
+.pdiv{border-top:2px dashed #333;margin:8px 0}
+.pcat{font-size:10px;font-weight:bold;color:#666;text-transform:uppercase;letter-spacing:1px;margin:5px 0 2px}
+.pit{font-size:11px;display:flex;align-items:center;padding:1px 0}
+.pbox{display:inline-block;width:10px;height:10px;border:1.5px solid #333;margin-right:5px;flex-shrink:0}
+.pobs{font-size:10px;font-style:italic;color:#555;margin-top:3px;padding-top:3px;border-top:1px dashed #ccc}
+.pfim{font-size:10px;font-style:italic;text-align:center;color:#555;margin-top:6px}
+.pcorte{border-top:2px dashed #000;margin:16px 0 0;position:relative;text-align:center}
+.pcorte::before{content:'✂  CORTAR AQUI';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff;padding:0 6px;font-size:10px;font-weight:bold;color:#333;white-space:nowrap}
+.instrucoes{background:#fff;border-radius:12px;border:1px solid #e0d8d0;padding:1.5rem;margin-bottom:1rem}
+.instrucoes h2{font-size:15px;font-weight:700;color:#8B1A1A;margin-bottom:1rem}
+.passo{display:flex;gap:12px;margin-bottom:1rem;align-items:flex-start}
+.passo-num{width:28px;height:28px;border-radius:50%;background:#8B1A1A;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.passo-txt{font-size:13px;color:#444;line-height:1.6}
+.passo-txt strong{color:#222}
+.url-box{background:#f9f6f3;border:1px dashed #ccc;border-radius:6px;padding:10px 14px;font-family:monospace;font-size:12px;color:#333;margin-top:8px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="tabs">
+  <button class="tab active" onclick="sw('painel')">Painel</button>
+  <button class="tab" onclick="sw('admin')">Gerenciar Senhas</button>
+  <button class="tab" onclick="sw('checklist')">Pedidos / Impressão</button>
+  <button class="tab" onclick="sw('ajuda')">Como Usar</button>
+</div>
+
+<div class="sec active" id="sec-painel">
+  <div class="ph">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="logo">NO</div>
+      <div><div class="ptitle">Churrascaria Novilha de Ouro</div><div class="psub">Sistema de retirada de marmitas</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <button class="st on" id="btn-som" onclick="tgSom()"><span class="sd"></span><span id="som-lbl">Som ligado</span></button>
+      <div class="clk" id="clk">--:--</div>
+    </div>
+  </div>
+  <div class="ca" id="ca"><div class="ca-vazia">Aguardando chamada...</div></div>
+  <div class="ulbl">Últimas chamadas</div>
+  <div class="ug" id="ug"><div class="empty" style="grid-column:1/-1">Nenhuma chamada ainda</div></div>
+</div>
+
+<div class="sec" id="sec-admin">
+  <div class="card">
+    <div class="card-title">Adicionar cliente à fila</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end">
+      <div><label class="flbl">Nome do cliente</label><input type="text" id="in-nome" placeholder="Ex: Tiago"/></div>
+      <div><label class="flbl">Senha (opcional)</label><input type="text" id="in-senha" placeholder="Auto" maxlength="6"/></div>
+      <button class="bv" style="margin-top:auto" onclick="addCliente()">+ Adicionar</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="cnt-row">
+      <div class="cnt-c"><div class="cnt-n" id="cnt-f">0</div><div class="cnt-l">Na fila</div></div>
+      <div class="cnt-c"><div class="cnt-n" id="cnt-c2">0</div><div class="cnt-l">Chamados</div></div>
+    </div>
+    <div class="card-title">Fila de espera</div>
+    <div id="fila-list"><div class="empty">Fila vazia.</div></div>
+    <div class="sep"></div>
+    <div class="card-title">Chamar cliente</div>
+    <div style="display:flex;gap:8px;margin-top:.5rem;flex-wrap:wrap">
+      <input type="text" id="in-prox" placeholder="Buscar por nome ou senha..." style="flex:1;min-width:130px"/>
+      <button class="bv" onclick="chamarProx()">Chamar próximo</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="sec-checklist">
+  <div class="card">
+    <div class="card-title">Selecionar cliente</div>
+    <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+      <div style="flex:1;min-width:160px"><label class="flbl">CLIENTE / SENHA</label>
+        <select id="sel-cli" onchange="carregarPedido()"><option value="">— Selecione —</option></select>
+      </div>
+      <button class="bv" onclick="gerarPreview()">Gerar etiqueta</button>
+      <button class="bs" onclick="imprimir()">Imprimir</button>
+    </div>
+  </div>
+  <div class="card" id="editor-pedido" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;flex-wrap:wrap;gap:6px">
+      <div class="card-title" style="margin-bottom:0">Marmitas de: <span id="ed-nome" style="color:#8B1A1A"></span></div>
+      <button class="bv" style="font-size:11px;padding:6px 12px" onclick="addMarmita()">+ Nova marmita</button>
+    </div>
+    <div id="marmitas-container"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Preview da etiqueta</div>
+    <div class="pp" id="preview-box">
+      <div class="pc"><div class="pr2">CHURRASCARIA</div><div class="pr2">NOVILHA DE OURO</div>
+      <div class="pl"></div><div style="font-size:12px;color:#aaa">Selecione um cliente acima</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="sec-ajuda">
+  <div class="instrucoes">
+    <h2>Como hospedar gratuitamente (GitHub Pages)</h2>
+    <div class="passo"><div class="passo-num">1</div><div class="passo-txt"><strong>Crie uma conta no GitHub</strong><br>Acesse github.com e clique em "Sign up".</div></div>
+    <div class="passo"><div class="passo-num">2</div><div class="passo-txt"><strong>Crie um repositório</strong><br>Clique em "New repository", nome: <strong>novilha-de-ouro</strong>, marque "Public" e crie.</div></div>
+    <div class="passo"><div class="passo-num">3</div><div class="passo-txt"><strong>Envie o arquivo index.html</strong><br>Clique em "uploading an existing file", arraste o arquivo e salve.</div></div>
+    <div class="passo"><div class="passo-num">4</div><div class="passo-txt"><strong>Ative o GitHub Pages</strong><br>Settings → Pages → Branch: main → Save. Aguarde 2 minutos.</div></div>
+    <div class="passo"><div class="passo-num">5</div><div class="passo-txt"><strong>Acesse o link em qualquer dispositivo</strong>
+      <div class="url-box">https://SEU-USUARIO.github.io/novilha-de-ouro/</div>
+    </div></div>
+  </div>
+  <div class="instrucoes">
+    <h2>Dica: corte do papel (impressora Jetway)</h2>
+    <div class="passo"><div class="passo-num">✂</div><div class="passo-txt">A etiqueta já tem uma linha "✂ CORTAR AQUI" e uma margem extra de ~4 cm após o conteúdo. Isso faz o papel avançar o suficiente para a guilhotina ou para você cortar manualmente na marcação. Se precisar de mais avanço, avise e ajusto o tamanho da margem.</div></div>
+    <div class="passo"><div class="passo-num">!</div><div class="passo-txt">Para corte <strong>automático</strong> real, é necessário instalar o software <strong>QZ Tray</strong> no computador. Posso configurar essa versão avançada se quiser.</div></div>
+  </div>
+</div>
+
+<script>
+let fila=[],chamados=[],contSenha=1,somOn=true,audioCtx=null,clienteEditando=null;
+const INGREDIENTES={'Tamanho':['P - Mini','M - Média','G - Grande'],'Proteínas':['Carne bovina','Carne suína','Frango assado','Frango grelhado','Strogonoff','Dobradinha','Ovo frito','Ovo cozido','Ovo de codorna','Rabada','Lasanha','Filé de peixe','Linguiça'],'Carboidratos':['Arroz branco','Arroz integral','Feijão carioca','Feijão preto','Tutu de feijão','Nhoque','Batata rústica','Macarrão','Lentilha'],'Legumes e Verduras':['Couve refogada','Abobrinha','Cenoura','Brócolis','Chuchu','Batata cozida','Mandioca'],'Saladas':['Alface','Tomate','Pepino','Beterraba','Repolho'],'Molhos e Extras':['Maionese','Farofa','Purê de batata','Vinagrete','Molho de tomate','Azeite','Mostarda','Polenta','Banana frita']};
+function pad(n){return String(n).padStart(3,'0')}
+function gerarSenha(){return 'A'+pad(contSenha++)}
+function hora(){return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function horaFull(){return new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function uid(){return Date.now()+'_'+Math.random().toString(36).slice(2,7)}
+function novaMarmita(){return{id:uid(),tamanho:'',completa:false,selecionados:{},obs:''}}
+function tgSom(){somOn=!somOn;document.getElementById('btn-som').classList.toggle('on',somOn);document.getElementById('som-lbl').textContent=somOn?'Som ligado':'Som mudo';}
+function tocarSom(){if(!somOn)return;try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();[523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type='sine';o.frequency.value=f;const t=audioCtx.currentTime+i*.18;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.06);g.gain.linearRampToValueAtTime(0,t+.22);o.start(t);o.stop(t+.25);});}catch(e){}}
+function tick(){const e=document.getElementById('clk');if(e)e.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+setInterval(tick,1000);tick();
+function sw(tab){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));['painel','admin','checklist','ajuda'].forEach((t,i)=>{if(t===tab)document.querySelectorAll('.tab')[i]?.classList.add('active');});document.getElementById('sec-'+tab)?.classList.add('active');if(tab==='checklist')atualizarSelCliente();}
+function addCliente(){const n=document.getElementById('in-nome'),s=document.getElementById('in-senha'),nome=n.value.trim();if(!nome){n.focus();return;}const senha=s.value.trim().toUpperCase()||gerarSenha();fila.push({nome,senha,hora:hora(),id:uid(),marmitas:[novaMarmita()]});n.value='';s.value='';renderFila();}
+function remFila(i){fila.splice(i,1);renderFila();}
+function chamarIdx(i){const item=fila.splice(i,1)[0];chamarCliente(item);renderFila();}
+function chamarProx(){const inp=document.getElementById('in-prox'),busca=inp.value.trim();if(busca){const idx=fila.findIndex(f=>f.nome.toLowerCase().includes(busca.toLowerCase())||f.senha.toLowerCase()===busca.toLowerCase());if(idx>=0){chamarIdx(idx);inp.value='';return;}}if(!fila.length)return;const item=fila.shift();chamarCliente(item);inp.value='';}
+function chamarCliente(item){tocarSom();chamados.unshift({...item,chamadoAs:hora()});if(chamados.length>8)chamados.pop();const total=(item.marmitas||[]).length;document.getElementById('ca').innerHTML=`<div class="ca-lbl">✦ Retire sua marmita ✦</div><div class="ca-senha">${item.senha}</div><div class="ca-nome">${item.nome}</div>${total?`<div class="ca-info">${total} marmita(s) no pedido</div>`:''}`; renderUltimas();renderContadores();sw('painel');}
+function renderFila(){const el=document.getElementById('fila-list');if(!fila.length){el.innerHTML='<div class="empty">Fila vazia.</div>';renderContadores();return;}el.innerHTML=fila.map((f,i)=>{const tags=(f.marmitas||[]).map(m=>{const t=m.tamanho||'?';const c=t.startsWith('P')?'p':t.startsWith('G')?'g':'mm';return`<span class="ftag ${c}">${t.split(' ')[0]}</span>`;}).join('');return`<div class="fi"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="fb">${f.senha}</div><div><div class="fn">${f.nome}</div><div class="fi2">Desde ${f.hora} · ${(f.marmitas||[]).length} marmita(s)</div><div style="margin-top:3px">${tags}</div></div></div></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0"><button class="bm" onclick="chamarIdx(${i})">Chamar</button><button class="bm d" onclick="remFila(${i})">Remover</button></div></div>`;}).join('');renderContadores();}
+function renderUltimas(){const el=document.getElementById('ug');if(!chamados.length){el.innerHTML='<div class="empty" style="grid-column:1/-1">Nenhuma chamada ainda</div>';return;}el.innerHTML=chamados.map((c,i)=>`<div class="uc ${i===0?'nova':''}"><div class="us">${c.senha}</div><div class="un">${c.nome}</div>${(c.marmitas||[]).length?`<div class="ui">${c.marmitas.length} marmita(s)</div>`:''}<div class="uh">${c.chamadoAs}</div></div>`).join('');}
+function renderContadores(){document.getElementById('cnt-f').textContent=fila.length;document.getElementById('cnt-c2').textContent=chamados.length;}
+function atualizarSelCliente(){const sel=document.getElementById('sel-cli');const todos=[...fila,...chamados];sel.innerHTML='<option value="">— Selecione —</option>'+todos.map(c=>`<option value="${c.id}">${c.senha} — ${c.nome}</option>`).join('');if(clienteEditando){sel.value=clienteEditando;renderEditor();}}
+function carregarPedido(){const id=document.getElementById('sel-cli').value;clienteEditando=id||null;if(!id){document.getElementById('editor-pedido').style.display='none';return;}renderEditor();}
+function getCliente(id){return[...fila,...chamados].find(c=>c.id===id);}
+function renderEditor(){const id=document.getElementById('sel-cli').value;if(!id)return;const cli=getCliente(id);if(!cli)return;if(!cli.marmitas||!cli.marmitas.length)cli.marmitas=[novaMarmita()];document.getElementById('editor-pedido').style.display='block';document.getElementById('ed-nome').textContent=cli.nome;renderMarmitas(cli);}
+function renderMarmitas(cli){const cont=document.getElementById('marmitas-container');cont.innerHTML='';cli.marmitas.forEach((m,idx)=>{const bloco=document.createElement('div');bloco.className='marm-bloco'+(m.completa?' completa':'');const num=document.createElement('div');num.className='marm-num';num.textContent=`MARMITA ${idx+1} de ${cli.marmitas.length}`;bloco.appendChild(num);if(cli.marmitas.length>1){const br=document.createElement('button');br.className='brem-marm';br.textContent='✕ Remover';br.onclick=()=>{cli.marmitas.splice(idx,1);renderMarmitas(cli);};bloco.appendChild(br);}const selTam=document.createElement('select');selTam.style.cssText='margin-bottom:.6rem';selTam.innerHTML=`<option value="">— Tamanho —</option><option value="P - Mini" ${m.tamanho==='P - Mini'?'selected':''}>P (Mini)</option><option value="M - Média" ${m.tamanho==='M - Média'?'selected':''}>M (Média)</option><option value="G - Grande" ${m.tamanho==='G - Grande'?'selected':''}>G (Grande)</option>`;selTam.onchange=()=>{m.tamanho=selTam.value;renderFila();};bloco.appendChild(selTam);const tog=document.createElement('div');tog.className='mtoggle-completa'+(m.completa?' on':'');tog.innerHTML=`<div class="mtg-box"></div><div class="mtg-lbl">Marmitex Padrão (Completa)</div>`;tog.onclick=()=>{m.completa=!m.completa;bloco.classList.toggle('completa',m.completa);tog.classList.toggle('on',m.completa);};bloco.appendChild(tog);const ingL=document.createElement('div');ingL.style.cssText='font-size:11px;font-weight:700;color:#666;margin-bottom:6px;letter-spacing:.4px';ingL.textContent='INGREDIENTES AVULSOS';bloco.appendChild(ingL);const grid=document.createElement('div');grid.className='marm-ing-grid';Object.entries(INGREDIENTES).forEach(([cat,items])=>{const catDiv=document.createElement('div');catDiv.className='marm-cat';const catT=document.createElement('div');catT.className='marm-cat-title'+(cat==='Tamanho'?' t':'');catT.textContent=cat;catDiv.appendChild(catT);items.forEach(item=>{const row=document.createElement('div');row.className='marm-ing';const chk=document.createElement('div');const cls=cat==='Tamanho'?'on-b':'on';chk.className='mchk'+(m.selecionados[item]?' '+cls:'');chk.onclick=()=>{m.selecionados[item]=!m.selecionados[item];chk.className='mchk'+(m.selecionados[item]?' '+cls:'');};const lbl=document.createElement('span');lbl.className='ming';lbl.textContent=item;row.appendChild(chk);row.appendChild(lbl);catDiv.appendChild(row);});grid.appendChild(catDiv);});bloco.appendChild(grid);const obsDiv=document.createElement('div');obsDiv.style.cssText='margin-top:.7rem';const obsL=document.createElement('div');obsL.style.cssText='font-size:11px;font-weight:700;color:#666;margin-bottom:3px;letter-spacing:.4px';obsL.textContent='OBSERVAÇÃO';obsDiv.appendChild(obsL);const ta=document.createElement('textarea');ta.placeholder='Ex: sem cebola, molho à parte...';ta.value=m.obs||'';ta.oninput=()=>{m.obs=ta.value;};obsDiv.appendChild(ta);bloco.appendChild(obsDiv);cont.appendChild(bloco);});}
+function addMarmita(){const id=document.getElementById('sel-cli').value;const cli=getCliente(id);if(!cli)return;cli.marmitas.push(novaMarmita());renderMarmitas(cli);renderFila();}
+function montarEtiquetaHTML(cli){const marms=cli.marmitas||[];let html=`<div class="pc"><div class="psb">CHURRASCARIA</div><div class="pr2">NOVILHA DE OURO</div><div style="font-size:10px;color:#888;margin-top:2px">${horaFull()}</div><div class="pl"></div><div class="psg">${cli.senha}</div><div class="pn">${cli.nome}</div><div style="font-size:11px;color:#666;margin-top:2px">${marms.length} marmita(s)</div></div>`;marms.forEach((m,i)=>{html+=`<div class="pdiv"></div><div class="pc"><div style="font-size:12px;font-weight:bold;letter-spacing:1px">MARMITA ${i+1}</div>`;if(m.tamanho)html+=`<div class="pmt">Tamanho: ${m.tamanho}</div>`;if(m.completa)html+=`<div class="pmb">MARMITEX PADRÃO (COMPLETA)</div>`;html+=`</div>`;const ipc={};Object.entries(INGREDIENTES).forEach(([cat,items])=>{const sel=items.filter(it=>m.selecionados[it]);if(sel.length)ipc[cat]=sel;});Object.entries(ipc).forEach(([cat,items])=>{html+=`<div class="pcat">${cat}</div>`;items.forEach(it=>{html+=`<div class="pit"><span class="pbox"></span>${it}</div>`;});});if(m.obs&&m.obs.trim())html+=`<div class="pobs">Obs: ${m.obs.trim()}</div>`;});html+=`<div class="pl"></div><div class="pfim">Bom apetite! Obrigado pela preferência.</div><div class="pcorte"></div>`;return html;}
+function gerarPreview(){const id=document.getElementById('sel-cli').value;const box=document.getElementById('preview-box');if(!id){box.innerHTML=`<div class="pc"><div class="pr2">CHURRASCARIA</div><div class="pr2">NOVILHA DE OURO</div><div class="pl"></div><div style="font-size:12px;color:#aaa">Selecione um cliente</div></div>`;return;}const cli=getCliente(id);if(!cli)return;box.innerHTML=montarEtiquetaHTML(cli);}
+function imprimir(){gerarPreview();const id=document.getElementById('sel-cli').value;if(!id)return;const conteudo=document.getElementById('preview-box').innerHTML;const w=window.open('','_blank','width=400,height=700');w.document.write(`<!DOCTYPE html><html><head><title>Etiqueta</title><style>*{box-sizing:border-box;margin:0;padding:0;color:#111}body{font-family:monospace;background:#fff;padding:8px;width:280px}.pc{text-align:center}.pl{border-top:1px dashed #bbb;margin:7px 0}.pr2{font-size:14px;font-weight:bold;letter-spacing:1px}.psb{font-size:10px;letter-spacing:2px;color:#555}.psg{font-size:38px;font-weight:bold;letter-spacing:4px;line-height:1}.pn{font-size:13px;font-weight:bold}.pmt{font-size:11px;color:#555;margin-bottom:2px}.pmb{font-size:12px;font-weight:bold;background:#111;color:#fff !important;padding:2px 8px;display:inline-block;border-radius:3px;margin:3px 0}.pdiv{border-top:2px dashed #333;margin:8px 0}.pcat{font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;letter-spacing:1px;margin:5px 0 2px}.pit{font-size:11px;display:flex;align-items:center;padding:1px 0}.pbox{display:inline-block;width:10px;height:10px;border:1.5px solid #333;margin-right:5px;flex-shrink:0}.pobs{font-size:10px;font-style:italic;color:#555;margin-top:3px;padding-top:3px;border-top:1px dashed #bbb}.pfim{font-size:10px;font-style:italic;text-align:center;color:#555;margin-top:6px}.pcorte{border-top:2px dashed #000;margin:16px 0 0;position:relative;text-align:center}.pcorte::before{content:'✂  CORTAR AQUI';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff;padding:0 6px;font-size:10px;font-weight:bold;color:#333;white-space:nowrap}.avancar{display:block;height:60px;visibility:hidden}@media print{html,body{width:80mm;margin:0;padding:0}body{padding:8px 8px 0 8px}}</style></head><body>${conteudo}<div class="avancar"></div></body></html>`);w.document.close();setTimeout(()=>{w.focus();w.print();},500);}
+document.getElementById('in-nome').addEventListener('keydown',e=>{if(e.key==='Enter')addCliente()});
+document.getElementById('in-prox').addEventListener('keydown',e=>{if(e.key==='Enter')chamarProx()});
+</script>
+</body>
+</html>
